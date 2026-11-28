@@ -26,21 +26,29 @@ void setup() {
   setStepMode(MS1_R, MS2_R, 8);
   setStepMode(MS1_X, MS2_X, 8);
 
-  pinMode(button_pin, INPUT_PULLUP);
   pinMode(led_pin, OUTPUT);
+  pinMode(button_pin, INPUT_PULLUP);
+  pinMode(pot_pin, INPUT);
+  pinMode(magnet_pin, OUTPUT);
+
+  servo.attach(servo_pin);
+  servo.write(0);
 
   oled.init();
   oled.setScale(1);
   oled.clear();
 }
 
+
 void loop() {
-  moveStepX(8000);
-  delay(1000);
-  moveStepY(1000);
-  delay(1000);
-  moveStepX(-8000);
-  delay(1000);
-  moveStepY(-1000);
-  delay(1000);
+  for (int i = 0; i < 160; i++) {
+    servo.write(i);
+    delay(10);
+  }
+  delay(500);
+  for (int i = 160; i > 0; i--) {
+    servo.write(i);
+    delay(10);
+  }
+  delay(500);
 }

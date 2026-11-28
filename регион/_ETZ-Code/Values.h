@@ -4,10 +4,12 @@
 #include <Arduino.h>
 #include <math.h>
 #include <GyverOLED.h>
+#include <Servo.h>
 
 
 // Objects
 GyverOLED<SSD1306_128x64, OLED_NO_BUFFER> oled;
+Servo servo;
 
 
 // Pins
@@ -31,6 +33,8 @@ GyverOLED<SSD1306_128x64, OLED_NO_BUFFER> oled;
 
 #define led_pin 36     // Красный светодиод
 #define button_pin 23  // Тактовая кнопка
+#define servo_pin 44   // Сервопривод
+#define pot_pin A1     // Потенциометр
 #define magnet_pin 34  // Электромагнит
 
 
