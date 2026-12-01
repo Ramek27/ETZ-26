@@ -41,14 +41,8 @@ void setup() {
 
 
 void loop() {
-  for (int i = 0; i < 160; i++) {
-    servo.write(i);
-    delay(10);
-  }
-  delay(500);
-  for (int i = 160; i > 0; i--) {
-    servo.write(i);
-    delay(10);
-  }
-  delay(500);
+  moveX(-50);
+  moveStepY(2000);
+  servo.write(90);
+  delay(1000);
 }

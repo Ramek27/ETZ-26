@@ -41,6 +41,14 @@ long mm2stepX(float mm) {
   return (long)round(mm * 200.0);
 }
 
+float step2mmY(long steps) {
+  return steps; // YTYTYTYTYYTYTYTYTT
+}
+
+long mm2stepY(float mm) {
+  return mm; // WEUINACNWNEFNWFNCWNF
+}
+
 void setStepMode(int ms1, int ms2, int mode) {
   if (mode == 2) {
     digitalWrite(ms1, 1);
