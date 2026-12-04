@@ -40,6 +40,6 @@ Servo servo;
 
 // Values
 const int delY = 200;
-const int delX = 90;
+const int delX = 80;
 
 const int MAX_ROWS = 65;

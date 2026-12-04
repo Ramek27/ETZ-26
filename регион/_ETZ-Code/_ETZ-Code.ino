@@ -32,8 +32,8 @@ void setup() {
   pinMode(magnet_pin, OUTPUT);
 
   servo.attach(servo_pin);
-  servo.write(0);
-
+  servoWrite(0);
+ 
   oled.init();
   oled.setScale(1);
   oled.clear();
@@ -41,8 +41,20 @@ void setup() {
 
 
 void loop() {
-  moveX(-50);
-  moveStepY(2000);
-  servo.write(90);
-  delay(1000);
+  delay(500);
+  servoWrite(180);
+  magnetOn();
+  servoWrite(0);
+  moveY(-56);
+  delay(100);
+  moveX(-56);
+  delay(100);
+
+  servoWrite(180);
+  delay(100);
+  magnetOff();
+  servoWrite(0);
+
+  delay(100);
+  exit(0);
 }

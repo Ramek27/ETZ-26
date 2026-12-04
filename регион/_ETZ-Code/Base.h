@@ -14,6 +14,7 @@ void ledOff() {
 // Включение / выключение магнита
 void magnetOn() {
   digitalWrite(magnet_pin, 1);
+  delay(100);
 }
 void magnetOff() {
   digitalWrite(magnet_pin, 0);
@@ -34,19 +35,24 @@ void oledPrint(String s, int x, int y, bool clear, int size) {
 }
 
 float step2mmX(long steps) {
-  return steps * 8.0 / 1600.0;
+  return (float)(steps * 8.0 / 1600.0);
 }
 
 long mm2stepX(float mm) {
-  return (long)round(mm * 200.0);
+  return lround(mm * 200.0);
 }
 
 float step2mmY(long steps) {
-  return steps; // YTYTYTYTYYTYTYTYTT
+  return (float)(steps * PI * 12.0 / 1600.0);
 }
 
 long mm2stepY(float mm) {
-  return mm; // WEUINACNWNEFNWFNCWNF
+  return lround((mm * 1600.0 / PI / 12.0));
+}
+
+void servoWrite(int a) {
+  servo.write(a);
+  delay(500);
 }
 
 void setStepMode(int ms1, int ms2, int mode) {
